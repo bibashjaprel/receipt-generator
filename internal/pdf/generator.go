@@ -35,6 +35,11 @@ func (g *Generator) GenerateReceipt(req models.ReceiptRequest) (string, error) {
 		return "", fmt.Errorf("failed to create output directory: %w", err)
 	}
 
+	// Verify font file exists
+	if _, err := os.Stat(g.FontPath); err != nil {
+		return "", fmt.Errorf("font file not found at %s: %w", g.FontPath, err)
+	}
+
 	// Generate unique receipt number
 	receiptNo := fmt.Sprintf("RCPT-%d", time.Now().Unix())
 

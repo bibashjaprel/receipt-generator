@@ -19,6 +19,15 @@ func main() {
 	// Load configuration
 	cfg := config.Load()
 
+	// Log resolved paths for debugging
+	log.Printf("📁 Resolved output directory: %s", cfg.OutputDir)
+	log.Printf("🖋️  Resolved font path: %s", cfg.FontPath)
+
+	// Verify font exists
+	if _, err := os.Stat(cfg.FontPath); err != nil {
+		log.Fatalf("❌ Font file not found at %s", cfg.FontPath)
+	}
+
 	// Initialize PDF generator
 	pdfGen := pdf.NewGenerator(cfg.OutputDir, cfg.FontPath)
 

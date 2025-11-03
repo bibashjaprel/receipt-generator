@@ -1,6 +1,9 @@
 package config
 
-import "os"
+import (
+	"os"
+	"path/filepath"
+)
 
 // Config holds application configuration
 type Config struct {
@@ -12,11 +15,35 @@ type Config struct {
 
 // Load loads configuration from environment variables with defaults
 func Load() *Config {
+	// Get executable directory to resolve relative paths
+	exePath, err := os.Executable()
+	var baseDir string
+	if err == nil {
+		baseDir = filepath.Dir(exePath)
+		// If running from bin/, go up one level to project root
+		if filepath.Base(baseDir) == "bin" {
+			baseDir = filepath.Dir(baseDir)
+		}
+	} else {
+		baseDir, _ = os.Getwd()
+	}
+
+	// Resolve paths relative to base directory
+	outputDir := getEnv("OUTPUT_DIR", "receipts")
+	if !filepath.IsAbs(outputDir) {
+		outputDir = filepath.Join(baseDir, outputDir)
+	}
+
+	fontPath := getEnv("FONT_PATH", "assets/NotoSans-Regular.ttf")
+	if !filepath.IsAbs(fontPath) {
+		fontPath = filepath.Join(baseDir, fontPath)
+	}
+
 	return &Config{
 		APIKey:    getEnv("API_KEY", "your-secret-api-key-here"),
 		Port:      getEnv("PORT", "8080"),
-		OutputDir: getEnv("OUTPUT_DIR", "receipts"),
-		FontPath:  getEnv("FONT_PATH", "assets/NotoSans-Regular.ttf"),
+		OutputDir: outputDir,
+		FontPath:  fontPath,
 	}
 }
 
