@@ -1,0 +1,14 @@
+{
+  "shop": {
+    "name": "BibaShop Electronics", 
+    "address": "Kathmandu Market Plaza, Floor 2", 
+    "phone": "+977-1-4234567", 
+    "logo": "https://raw.githubusercontent.com/github/explore/main/topics/go/go.png"
+  },
+  "customer": {"name": "Test Customer", "contact": "test@example.com"},
+  "items": [
+    {"description": "Product with URL logo test", "quantity": 1, "unit_price": 1000.00}
+  ],
+  "discount": 50,
+  "payment_method": "Credit Card"
+}

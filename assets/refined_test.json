@@ -1,0 +1,11 @@
+{
+  "shop": {"name": "BibaShop Electronics", "address": "Kathmandu Market Plaza, Floor 2", "phone": "+977-1-4234567", "logo": ""},
+  "customer": {"name": "Rajesh Kumar", "contact": "rajesh.kumar@email.com"},
+  "items": [
+    {"description": "Samsung Galaxy S23 Ultra 256GB with extended warranty and protective case bundle", "quantity": 1, "unit_price": 145000.00},
+    {"description": "AirPods Pro 2nd Generation", "quantity": 2, "unit_price": 32500.50},
+    {"description": "USB-C Fast Charger 65W", "quantity": 1, "unit_price": 2500.00}
+  ],
+  "discount": 5000,
+  "payment_method": "Credit Card"
+}

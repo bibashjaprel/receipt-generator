@@ -1,0 +1,7 @@
+﻿{
+  "shop": {"name": "Demo Shop", "address": "123 Market St", "phone": "0123456", "logo": ""},
+  "customer": {"name": "Alice", "contact": "alice@example.com"},
+  "items": [{"description": "Widget", "quantity": 2, "unit_price": 150.5}],
+  "discount": 10,
+  "payment_method": "Cash"
+}
