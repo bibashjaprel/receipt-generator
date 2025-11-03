@@ -30,10 +30,13 @@ func main() {
 
 	// Protected route (requires API key)
 	authMiddleware := middleware.APIKeyMiddleware(cfg.APIKey)
-	mux.HandleFunc("/generate-receipt", authMiddleware(receiptHandler.GenerateReceipt))
+	corsMiddleware := middleware.CORSMiddleware
 
-	// Public route (no auth)
-	mux.HandleFunc("/health", middleware.HealthCheckHandler)
+	// Apply CORS + Auth middleware
+	mux.HandleFunc("/generate-receipt", corsMiddleware(authMiddleware(receiptHandler.GenerateReceipt)))
+
+	// Public route (with CORS, no auth)
+	mux.HandleFunc("/health", corsMiddleware(middleware.HealthCheckHandler))
 
 	// Configure server
 	server := &http.Server{
